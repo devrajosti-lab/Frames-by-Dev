@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Photography portfolio — moments, light, and places.">
+<title>Frames by Dev — Photography</title>
+<style>
+:root{--bg:#101010;--panel:#181818;--text:#f5f3ef;--muted:#a9a7a2;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{padding:26px 7vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-size:14px;letter-spacing:2px;text-transform:uppercase}nav a{color:var(--muted);text-decoration:none;margin-left:24px;font-size:13px}
+.hero{padding:11vh 7vw 8vh;max-width:1100px}.eyebrow{color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-size:11px}
+h1{font-weight:400;font-size:clamp(48px,8vw,100px);line-height:.98;letter-spacing:-3px;margin:24px 0}
+.hero p{color:var(--muted);max-width:520px;line-height:1.7;font-size:16px}
+.controls{padding:0 7vw 28px;display:flex;gap:10px;flex-wrap:wrap}
+button{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:30px;cursor:pointer;font-size:12px}
+button.active,button:hover{background:var(--text);color:var(--bg)}
+.grid{padding:0 7vw 8vh;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.item{position:relative;overflow:hidden;cursor:pointer;background:var(--panel);min-height:260px;aspect-ratio:4/5}
+.item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,opacity .3s;opacity:.9}
+.item:hover img{transform:scale(1.04);opacity:1}
+.info{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.info small{letter-spacing:2px;text-transform:uppercase;color:#ddd;font-size:10px}.info h3{font-weight:400;margin:8px 0 0;font-size:20px}
+.about{padding:8vh 7vw;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.about h2{font-size:28px;font-weight:400;margin:0}.about p{color:var(--muted);line-height:1.8;max-width:650px}
+footer{padding:30px 7vw;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.modal img{max-width:95vw;max-height:85vh;object-fit:contain}.close{position:absolute;top:20px;right:24px;font-size:28px;border:0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;gap:20px}header{padding:22px 5vw}.hero,.controls,.grid,.about,footer{padding-left:5vw;padding-right:5vw}}
+@media(max-width:500px){.grid{grid-template-columns:1fr;gap:12px}.item{aspect-ratio:4/5}.hero{padding-top:9vh}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Frames by Dev</div><nav><a href="#gallery">Gallery</a><a href="#about">About</a></nav></header>
+<section class="hero"><div class="eyebrow">Photography · Seoul & beyond</div><h1>Finding beauty<br>in ordinary moments.</h1><p>A collection of places, people, light, and little moments worth remembering.</p></section>
+<section id="gallery">
+<div class="controls" id="filters"><button class="active" data-filter="all">All photographs</button><button data-filter="street">Street</button><button data-filter="nature">Nature</button><button data-filter="travel">Travel</button><button data-filter="portrait">Portrait</button></div>
+<div class="grid">
+<div class="item" data-cat="street"><img loading="lazy" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="City street at night"><div class="info"><small>Street</small><h3>City after dark</h3></div></div>
+<div class="item" data-cat="nature"><img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Mountain and lake"><div class="info"><small>Nature</small><h3>Quiet landscapes</h3></div></div>
+<div class="item" data-cat="travel"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Mountain travel scenery"><div class="info"><small>Travel</small><h3>Somewhere far</h3></div></div>
+<div class="item" data-cat="portrait"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85" alt="Portrait"><div class="info"><small>Portrait</small><h3>People & stories</h3></div></div>
+<div class="item" data-cat="street"><img loading="lazy" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=85" alt="Urban street"><div class="info"><small>Street</small><h3>Everyday Seoul</h3></div></div>
+<div class="item" data-cat="nature"><img loading="lazy" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85" alt="Forest sunlight"><div class="info"><small>Nature</small><h3>Into the green</h3></div></div>
+</div></section>
+<section class="about" id="about"><h2>About this collection</h2><p>Hi, I'm Dev. I enjoy capturing the feeling of a place and the small moments that make a memory. This website is my personal collection of photographs. More albums coming soon.</p></section>
+<footer><span>Frames by Dev · Photography</span><span>Made to collect moments.</span></footer>
+<div class="modal" id="modal"><button class="close" aria-label="Close" id="close">×</button><img id="modalimg" alt="Expanded photograph"></div>
+<script>
+const buttons=[...document.querySelectorAll('#filters button')],items=[...document.querySelectorAll('.item')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');items.forEach(i=>i.style.display=(b.dataset.filter==='all'||i.dataset.cat===b.dataset.filter)?'block':'none')}));
+const modal=document.getElementById('modal'),modalimg=document.getElementById('modalimg');
+items.forEach(i=>i.addEventListener('click',()=>{modalimg.src=i.querySelector('img').src;modal.classList.add('open')}));
+document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body></html>
